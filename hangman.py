@@ -1,19 +1,37 @@
 import random
 
+# List of predefined words
 words = ["python", "computer", "programming", "developer", "keyboard"]
 
+# Randomly select a word
 secret_word = random.choice(words)
 
+# Store guessed letters
 guessed_letters = []
 
-display_word = ""
+# Game loop
+while True:
+    guess = input("\nGuess a letter: ").lower()
 
-for letter in secret_word:
-    if letter in guessed_letters:
-        display_word += letter
-    else:
-        display_word += "_"
+    # Check if the letter was already guessed
+    if guess in guessed_letters:
+        print("You already guessed that letter!")
+        continue
 
-print("Word:", " ".join(display_word))
+    guessed_letters.append(guess)
 
-print(secret_word)
+    # Display correctly guessed letters
+    display_word = ""
+
+    for letter in secret_word:
+        if letter in guessed_letters:
+            display_word += letter
+        else:
+            display_word += "_"
+
+    print("Word:", " ".join(display_word))
+
+    # Check if the player has won
+    if "_" not in display_word:
+        print("Congratulations! You guessed the word!")
+        break
